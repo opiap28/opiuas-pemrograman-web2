@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAS Pemrograman 1 | Sopie Aprilia - 231011400649</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-header h2:first-child {
+            font-size: 1.8rem;
+            color: #fff9fb;
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .menu-list li {
+            margin-bottom: 5px;
+        }
+
+        .menu-list a {
+            display: block;
+            padding: 15px 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .menu-list a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left: 4px solid #ffdde1;
+            padding-left: 30px;
+        }
+
+        .menu-list a.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-left: 4px solid #ffdde1;
+            font-weight: bold;
+        }
+
+        .dev-info {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            line-height: 1.5;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+
+        .article-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            min-height: 500px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .article-card h1 {
+            color: #c44569;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffdde1;
+            padding-bottom: 15px;
+        }
+
+        .article-card h2 {
+            color: #ff6b9d;
+            margin: 25px 0 15px;
+            font-size: 1.8rem;
+        }
+
+        .article-card h3 {
+            color: #c44569;
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+
+        .article-card p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .article-card ul, .article-card ol {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .article-card li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ffdde1;
+        }
+
+        .content-header h1 {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .date-badge {
+            background-color: #ff6b9d;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .material-card {
+            background-color: #fff9fb;
+            border-left: 5px solid #ff6b9d;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .code-example {
+            background-color: #2d3436;
+            color: #dfe6e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff6b9d;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #c44569;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .material-icons {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .menu-list {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 10px 0;
+            }
+            
+            .menu-list li {
+                margin: 5px;
+            }
+            
+            .menu-list a {
+                padding: 10px 15px;
+                font-size: 1rem;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .menu-list a:hover, .menu-list a.active {
+                border-left: none;
+                border-bottom: 3px solid #ffdde1;
+                padding-left: 15px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .article-card {
+                padding: 25px;
+            }
+            
+            .article-card h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>🎀 E-Learning 🎀</h2>
+            <h2>PEMROGRAMAN WEB 1</h2>
+        </div>
+        <ul class="menu-list">
+            <li><a onclick="loadContent('home', this)" id="defaultOpen" class="active"><i class="fas fa-home material-icons"></i> HOME</a></li>
+            <li><a onclick="loadContent('p1', this)"><i class="fas fa-file-alt material-icons"></i> Pertemuan 1</a></li>
+            <li><a onclick="loadContent('p2', this)"><i class="fas fa-file-alt material-icons"></i> Pertemuan 2</a></li>
+            <li><a onclick="loadContent('p3', this)"><i class="fas fa-file-alt material-icons"></i> Pertemuan 3</a></li>
+            <li><a onclick="loadContent('p4', this)"><i class="fas fa-file-alt material-icons"></i> Pertemuan 4</a></li>
+            <li><a onclick="loadContent('p5', this)"><i class="fas fa-file-alt material-icons"></i> Pertemuan 5</a></li>
+            <li><a onclick="loadContent('p6', this)"><i class="fas fa-file-alt material-icons"></i> Pertemuan 6</a></li>
+            <li><a onclick="loadContent('p7', this)"><i class="fas fa-file-alt material-icons"></i> Pertemuan 7</a></li>
+        </ul>
+        <div class="dev-info">
+            💖 DEVELOPER SOPIE APRILIA INSANI 💖<br>
+            Teknik Informatika 2026 - Universitas Pamulang
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="display-area" class="article-card">
+            <!-- Konten akan dimuat di sini melalui JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        // Data konten untuk setiap pertemuan
+        const contentData = {
+            home: {
+                title: "Selamat Datang di E-Learning Pemrograman Web 1",
+                date: "Semester Genap 2025/2026",
+                content: `
+                    <div class="content-header">
+                        <h1>Selamat Datang di E-Learning Pemrograman Web 1</h1>
+                        <div class="date-badge">Semester Genap 2025/2026</div>
+                    </div>
+                    
+                    <p>Halo! Selamat datang di platform pembelajaran online untuk mata kuliah <strong>Pemrograman Web 1</strong>. Platform ini dirancang untuk mendukung proses belajar mahasiswa Teknik Informatika Universitas Pamulang.</p>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-info-circle"></i> Tentang Mata Kuliah</h3>
+                        <p>Mata kuliah ini membahas dasar-dasar pengembangan website, termasuk HTML, CSS, JavaScript, dan konsep-konsep penting dalam pemrograman web modern.</p>
+                    </div>
+                    
+                    <h2><i class="fas fa-book-open"></i> Tujuan Pembelajaran</h2>
+                    <p>Setelah mengikuti mata kuliah ini, mahasiswa diharapkan mampu:</p>
+                    <ul>
+                        <li>Memahami struktur dasar dokumen HTML</li>
+                        <li>Menerapkan styling dengan CSS</li>
+                        <li>Membuat interaksi dasar dengan JavaScript</li>
+                        <li>Mengembangkan website statis yang responsif</li>
+                        <li>Memahami konsep dasar pemrograman web</li>
+                    </ul>
+                    
+                    <h2><i class="fas fa-list-check"></i> Cakupan Materi</h2>
+                    <p>Platform ini mencakup 7 pertemuan dengan materi sebagai berikut:</p>
+                    <ol>
+                        <li>Pengenalan HTML & Struktur Dokumen Web</li>
+                        <li>Formatting, List, dan Hyperlink</li>
+                        <li>Tabel dan Formulir</li>
+                        <li>Pengenalan CSS & Selector Dasar</li>
+                        <li>Box Model, Layout, dan Positioning</li>
+                        <li>Pengenalan JavaScript & DOM Manipulation</li>
+                        <li>Event Handling dan Form Validation</li>
+                    </ol>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-user-graduate"></i> Tentang Pengembang</h3>
+                        <p>Platform ini dikembangkan oleh <strong>Sopie Aprilia Insani</strong> (NIM: 231011400649) sebagai bagian dari Ujian Akhir Semester mata kuliah Pemrograman 1.</p>
+                        <p>Program Studi: Teknik Informatika<br>
+                        Universitas Pamulang<br>
+                        Tahun Akademik: 2025/2026</p>
+                    </div>
+                    
+                    <p>Gunakan menu di sebelah kiri untuk mengakses materi pertemuan. Selamat belajar!</p>
+                    
+                    <button class="btn" onclick="loadContent('p1', document.querySelector('.menu-list a'))">
+                        <i class="fas fa-play-circle"></i> Mulai Pertemuan 1
+                    </button>
+                `
+            },
+            p1: {
+                title: "Pertemuan 1: Pengenalan HTML & Struktur Dokumen Web",
+                date: "Pertemuan 1",
+                content: `
+                    <div class="content-header">
+                        <h1>Pertemuan 1: Pengenalan HTML & Struktur Dokumen Web</h1>
+                        <div class="date-badge">2026</div>
+                    </div>
+                    
+                    <h2><i class="fas fa-book"></i> Pengenalan HTML</h2>
+                    <p>HTML (HyperText Markup Language) adalah bahasa markup standar untuk membuat halaman web. HTML mendeskripsikan struktur halaman web menggunakan elemen-elemen markup.</p>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-lightbulb"></i> Konsep Dasar HTML</h3>
+                        <ul>
+                            <li>HTML terdiri dari serangkaian elemen</li>
+                            <li>Elemen HTML memberi tahu browser bagaimana menampilkan konten</li>
+                            <li>Elemen HTML diwakili oleh tag</li>
+                            <li>Tag HTML biasanya berpasangan seperti &lt;p&gt; dan &lt;/p&gt;</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-code"></i> Struktur Dasar HTML</h2>
+                    <p>Setiap dokumen HTML memiliki struktur dasar yang terdiri dari:</p>
+                    
+                    <div class="code-example">
+                        &lt;!DOCTYPE html&gt;<br>
+                        &lt;html lang="id"&gt;<br>
+                        &lt;head&gt;<br>
+                        &nbsp;&nbsp;&lt;meta charset="UTF-8"&gt;<br>
+                        &nbsp;&nbsp;&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;<br>
+                        &nbsp;&nbsp;&lt;title&gt;Judul Halaman&lt;/title&gt;<br>
+                        &lt;/head&gt;<br>
+                        &lt;body&gt;<br>
+                        &nbsp;&nbsp;&lt;h1&gt;Ini adalah Heading&lt;/h1&gt;<br>
+                        &nbsp;&nbsp;&lt;p&gt;Ini adalah paragraf.&lt;/p&gt;<br>
+                        &lt;/body&gt;<br>
+                        &lt;/html&gt;
+                    </div>
+                    
+                    <h2><i class="fas fa-tags"></i> Tag HTML Penting</h2>
+                    <ul>
+                        <li><strong>&lt;h1&gt; - &lt;h6&gt;</strong>: Heading level 1-6</li>
+                        <li><strong>&lt;p&gt;</strong>: Paragraf</li>
+                        <li><strong>&lt;a&gt;</strong>: Hyperlink</li>
+                        <li><strong>&lt;img&gt;</strong>: Gambar</li>
+                        <li><strong>&lt;div&gt;</strong>: Divisi/container</li>
+                        <li><strong>&lt;span&gt;</strong>: Inline container</li>
+                    </ul>
+                    
+                    <h2><i class="fas fa-tasks"></i> Latihan Praktikum</h2>
+                    <p>Buatlah file HTML dengan struktur dasar yang benar dan tambahkan:</p>
+                    <ol>
+                        <li>Judul halaman yang sesuai</li>
+                        <li>Heading level 1 dengan nama Anda</li>
+                        <li>Paragraf berisi deskripsi singkat tentang diri Anda</li>
+                        <li>Gambar (dapat menggunakan URL eksternal)</li>
+                        <li>Hyperlink ke website favorit Anda</li>
+                    </ol>
+                    
+                    <button class="btn" onclick="loadContent('home', document.querySelector('.menu-list a'))">
+                        <i class="fas fa-home"></i> Kembali ke Home
+                    </button>
+                    <button class="btn" onclick="loadContent('p2', document.querySelectorAll('.menu-list a')[2])" style="margin-left: 10px;">
+                        <i class="fas fa-arrow-right"></i> Pertemuan 2
+                    </button>
+                `
+            },
+            p2: {
+                title: "Pertemuan 2: Formatting, List, dan Hyperlink",
+                date: "Pertemuan 2",
+                content: `
+                    <div class="content-header">
+                        <h1>Pertemuan 2: Formatting, List, dan Hyperlink</h1>
+                        <div class="date-badge">2026</div>
+                    </div>
+                    
+                    <h2><i class="fas fa-bold"></i> Text Formatting</h2>
+                    <p>HTML menyediakan berbagai elemen untuk memformat teks:</p>
+                    
+                    <div class="code-example">
+                        &lt;b&gt;Teks tebal&lt;/b&gt; - <b>Teks tebal</b><br>
+                        &lt;strong&gt;Teks penting&lt;/strong&gt; - <strong>Teks penting</strong><br>
+                        &lt;i&gt;Teks miring&lt;/i&gt; - <i>Teks miring</i><br>
+                        &lt;em&gt;Teks ditekankan&lt;/em&gt; - <em>Teks ditekankan</em><br>
+                        &lt;small&gt;Teks kecil&lt;/small&gt; - <small>Teks kecil</small><br>
+                        &lt;mark&gt;Teks ditandai&lt;/mark&gt; - <mark>Teks ditandai</mark><br>
+                        &lt;del&gt;Teks dicoret&lt;/del&gt; - <del>Teks dicoret</del><br>
+                        &lt;ins&gt;Teks disisipkan&lt;/ins&gt; - <ins>Teks disisipkan</ins><br>
+                        &lt;sub&gt;Subscript&lt;/sub&gt; - H<sub>2</sub>O<br>
+                        &lt;sup&gt;Superscript&lt;/sup&gt; - x<sup>2</sup>
+                    </div>
+                    
+                    <h2><i class="fas fa-list"></i> List (Daftar)</h2>
+                    <p>HTML mendukung tiga jenis daftar:</p>
+                    
+                    <div class="material-card">
+                        <h3>1. Unordered List (&lt;ul&gt;)</h3>
+                        <p>Daftar dengan bullet points</p>
+                        
+                        <h3>2. Ordered List (&lt;ol&gt;)</h3>
+                        <p>Daftar dengan nomor/urutan</p>
+                        
+                        <h3>3. Description List (&lt;dl&gt;)</h3>
+                        <p>Daftar dengan istilah dan deskripsi</p>
+                    </div>
+                    
+                    <div class="code-example">
+                        &lt;!-- Unordered List --&gt;<br>
+                        &lt;ul&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;Item 1&lt;/li&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;Item 2&lt;/li&gt;<br>
+                        &lt;/ul&gt;<br><br>
+                        
+                        &lt;!-- Ordered List --&gt;<br>
+                        &lt;ol&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;Langkah pertama&lt;/li&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;Langkah kedua&lt;/li&gt;<br>
+                        &lt;/ol&gt;
+                    </div>
+                    
+                    <h2><i class="fas fa-link"></i> Hyperlink</h2>
+                    <p>Hyperlink didefinisikan dengan tag &lt;a&gt;:</p>
+                    
+                    <div class="code-example">
+                        &lt;a href="https://www.example.com"&gt;Kunjungi Example.com&lt;/a&gt;<br>
+                        &lt;a href="halaman2.html"&gt;Halaman 2&lt;/a&gt;<br>
+                        &lt;a href="#bagian1"&gt;Lompat ke Bagian 1&lt;/a&gt;<br>
+                        &lt;a href="mailto:email@example.com"&gt;Kirim Email&lt;/a&gt;
+                    </div>
+                    
+                    <h2><i class="fas fa-tasks"></i> Latihan Praktikum</h2>
+                    <p>Buatlah halaman HTML yang berisi:</p>
+                    <ol>
+                        <li>Daftar berurut langkah-langkah membuat kopi</li>
+                        <li>Daftar tidak berurut bahan-bahan yang diperlukan</li>
+                        <li>Gunakan minimal 5 jenis text formatting</li>
+                        <li>Tambahkan hyperlink ke resep asli</li>
+                        <li>Buat hyperlink yang membuka di tab baru</li>
+                    </ol>
+                    
+                    <button class="btn" onclick="loadContent('p1', document.querySelectorAll('.menu-list a')[1])">
+                        <i class="fas fa-arrow-left"></i> Pertemuan 1
+                    </button>
+                    <button class="btn" onclick="loadContent('p3', document.querySelectorAll('.menu-list a')[3])" style="margin-left: 10px;">
+                        <i class="fas fa-arrow-right"></i> Pertemuan 3
+                    </button>
+                `
+            },
+            p3: {
+                title: "Pertemuan 3: Tabel dan Formulir",
+                date: "Pertemuan 3",
+                content: `
+                    <div class="content-header">
+                        <h1>Pertemuan 3: Tabel dan Formulir</h1>
+                        <div class="date-badge">2026</div>
+                    </div>
+                    
+                    <h2><i class="fas fa-table"></i> Tabel HTML</h2>
+                    <p>Tabel digunakan untuk menampilkan data dalam bentuk baris dan kolom.</p>
+                    
+                    <div class="code-example">
+                        &lt;table border="1"&gt;<br>
+                        &nbsp;&nbsp;&lt;tr&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Nama&lt;/th&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Usia&lt;/th&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Kota&lt;/th&gt;<br>
+                        &nbsp;&nbsp;&lt;/tr&gt;<br>
+                        &nbsp;&nbsp;&lt;tr&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Budi&lt;/td&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;25&lt;/td&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Jakarta&lt;/td&gt;<br>
+                        &nbsp;&nbsp;&lt;/tr&gt;<br>
+                        &lt;/table&gt;
+                    </div>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-list"></i> Tag Tabel Penting</h3>
+                        <ul>
+                            <li><strong>&lt;table&gt;</strong>: Mendefinisikan tabel</li>
+                            <li><strong>&lt;tr&gt;</strong>: Mendefinisikan baris tabel</li>
+                            <li><strong>&lt;th&gt;</strong>: Mendefinisikan sel header</li>
+                            <li><strong>&lt;td&gt;</strong>: Mendefinisikan sel data</li>
+                            <li><strong>&lt;caption&gt;</strong>: Mendefinisikan judul tabel</li>
+                            <li><strong>&lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;</strong>: Mengelompokkan konten tabel</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-edit"></i> Formulir HTML</h2>
+                    <p>Formulir digunakan untuk mengumpulkan input pengguna.</p>
+                    
+                    <div class="code-example">
+                        &lt;form action="/submit" method="post"&gt;<br>
+                        &nbsp;&nbsp;&lt;label for="nama"&gt;Nama:&lt;/label&gt;<br>
+                        &nbsp;&nbsp;&lt;input type="text" id="nama" name="nama"&gt;&lt;br&gt;&lt;br&gt;<br>
+                        &nbsp;&nbsp;&lt;label for="email"&gt;Email:&lt;/label&gt;<br>
+                        &nbsp;&nbsp;&lt;input type="email" id="email" name="email"&gt;&lt;br&gt;&lt;br&gt;<br>
+                        &nbsp;&nbsp;&lt;input type="submit" value="Kirim"&gt;<br>
+                        &lt;/form&gt;
+                    </div>
+                    
+                    <h2><i class="fas fa-keyboard"></i> Elemen Input Formulir</h2>
+                    <ul>
+                        <li><strong>Text input</strong>: &lt;input type="text"&gt;</li>
+                        <li><strong>Password</strong>: &lt;input type="password"&gt;</li>
+                        <li><strong>Email</strong>: &lt;input type="email"&gt;</li>
+                        <li><strong>Number</strong>: &lt;input type="number"&gt;</li>
+                        <li><strong>Date</strong>: &lt;input type="date"&gt;</li>
+                        <li><strong>Checkbox</strong>: &lt;input type="checkbox"&gt;</li>
+                        <li><strong>Radio button</strong>: &lt;input type="radio"&gt;</li>
+                        <li><strong>Select dropdown</strong>: &lt;select&gt; dengan &lt;option&gt;</li>
+                        <li><strong>Textarea</strong>: &lt;textarea&gt;</li>
+                    </ul>
+                    
+                    <h2><i class="fas fa-tasks"></i> Latihan Praktikum</h2>
+                    <p>Buatlah halaman HTML yang berisi:</p>
+                    <ol>
+                        <li>Tabel jadwal kuliah dengan 5 kolom (Hari, Mata Kuliah, Waktu, Ruang, Dosen)</li>
+                        <li>Formulir pendaftaran seminar dengan field: nama, email, institusi, jenis tiket, dan komentar</li>
+                        <li>Gunakan berbagai jenis input yang telah dipelajari</li>
+                        <li>Tambahkan tombol submit dan reset</li>
+                    </ol>
+                    
+                    <button class="btn" onclick="loadContent('p2', document.querySelectorAll('.menu-list a')[2])">
+                        <i class="fas fa-arrow-left"></i> Pertemuan 2
+                    </button>
+                    <button class="btn" onclick="loadContent('p4', document.querySelectorAll('.menu-list a')[4])" style="margin-left: 10px;">
+                        <i class="fas fa-arrow-right"></i> Pertemuan 4
+                    </button>
+                `
+            },
+            p4: {
+                title: "Pertemuan 4: Pengenalan CSS & Selector Dasar",
+                date: "Pertemuan 4",
+                content: `
+                    <div class="content-header">
+                        <h1>Pertemuan 4: Pengenalan CSS & Selector Dasar</h1>
+                        <div class="date-badge">2026</div>
+                    </div>
+                    
+                    <h2><i class="fas fa-paint-brush"></i> Pengenalan CSS</h2>
+                    <p>CSS (Cascading Style Sheets) digunakan untuk mengatur tampilan dan format dokumen HTML.</p>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-lightbulb"></i> Fungsi CSS</h3>
+                        <ul>
+                            <li>Mengatur layout halaman</li>
+                            <li>Mengubah warna, font, dan ukuran teks</li>
+                            <li>Menambahkan background dan border</li>
+                            <li>Membuat halaman responsif</li>
+                            <li>Membuat animasi dan transisi</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-code"></i> Cara Menambahkan CSS</h2>
+                    <p>Ada tiga cara untuk menambahkan CSS ke dokumen HTML:</p>
+                    
+                    <div class="code-example">
+                        /* 1. Inline CSS */<br>
+                        &lt;p style="color: red;"&gt;Teks merah&lt;/p&gt;<br><br>
+                        
+                        /* 2. Internal CSS */<br>
+                        &lt;style&gt;<br>
+                        &nbsp;&nbsp;p {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;color: blue;<br>
+                        &nbsp;&nbsp;}<br>
+                        &lt;/style&gt;<br><br>
+                        
+                        /* 3. External CSS */<br>
+                        &lt;link rel="stylesheet" href="style.css"&gt;
+                    </div>
+                    
+                    <h2><i class="fas fa-crosshairs"></i> Selector CSS</h2>
+                    <p>Selector digunakan untuk memilih elemen HTML yang akan diberi style.</p>
+                    
+                    <div class="code-example">
+                        /* Selector elemen */<br>
+                        p {<br>
+                        &nbsp;&nbsp;color: blue;<br>
+                        }<br><br>
+                        
+                        /* Selector class */<br>
+                        .teks-merah {<br>
+                        &nbsp;&nbsp;color: red;<br>
+                        }<br><br>
+                        
+                        /* Selector ID */<br>
+                        #header {<br>
+                        &nbsp;&nbsp;background-color: gray;<br>
+                        }<br><br>
+                        
+                        /* Selector universal */<br>
+                        * {<br>
+                        &nbsp;&nbsp;margin: 0;<br>
+                        &nbsp;&nbsp;padding: 0;<br>
+                        }
+                    </div>
+                    
+                    <h2><i class="fas fa-palette"></i> Property CSS Dasar</h2>
+                    <ul>
+                        <li><strong>color</strong>: Mengatur warna teks</li>
+                        <li><strong>background-color</strong>: Mengatur warna latar</li>
+                        <li><strong>font-size</strong>: Mengatur ukuran font</li>
+                        <li><strong>font-family</strong>: Mengatur jenis font</li>
+                        <li><strong>text-align</strong>: Mengatur perataan teks</li>
+                        <li><strong>margin</strong>: Mengatur jarak luar elemen</li>
+                        <li><strong>padding</strong>: Mengatur jarak dalam elemen</li>
+                        <li><strong>border</strong>: Mengatur border elemen</li>
+                    </ul>
+                    
+                    <h2><i class="fas fa-tasks"></i> Latihan Praktikum</h2>
+                    <p>Buatlah halaman HTML dengan CSS yang menerapkan:</p>
+                    <ol>
+                        <li>External CSS file terpisah</li>
+                        <li>Gunakan minimal 5 jenis selector berbeda</li>
+                        <li>Style heading dengan warna, font, dan ukuran berbeda</li>
+                        <li>Buat class untuk teks dengan warna khusus</li>
+                        <li>Gunakan ID untuk style elemen unik</li>
+                        <li>Terapkan margin dan padding untuk mengatur spasi</li>
+                    </ol>
+                    
+                    <button class="btn" onclick="loadContent('p3', document.querySelectorAll('.menu-list a')[3])">
+                        <i class="fas fa-arrow-left"></i> Pertemuan 3
+                    </button>
+                    <button class="btn" onclick="loadContent('p5', document.querySelectorAll('.menu-list a')[5])" style="margin-left: 10px;">
+                        <i class="fas fa-arrow-right"></i> Pertemuan 5
+                    </button>
+                `
+            },
+            p5: {
+                title: "Pertemuan 5: Box Model, Layout, dan Positioning",
+                date: "Pertemuan 5",
+                content: `
+                    <div class="content-header">
+                        <h1>Pertemuan 5: Box Model, Layout, dan Positioning</h1>
+                        <div class="date-badge">2026</div>
+                    </div>
+                    
+                    <h2><i class="fas fa-box"></i> Box Model CSS</h2>
+                    <p>Setiap elemen HTML dianggap sebagai kotak (box) yang terdiri dari:</p>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-layer-group"></i> Komponen Box Model</h3>
+                        <ul>
+                            <li><strong>Content</strong>: Konten aktual (teks, gambar, dll)</li>
+                            <li><strong>Padding</strong>: Ruang antara konten dan border</li>
+                            <li><strong>Border</strong>: Garis di sekitar padding</li>
+                            <li><strong>Margin</strong>: Ruang di luar border</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="code-example">
+                        .kotak {<br>
+                        &nbsp;&nbsp;width: 300px;<br>
+                        &nbsp;&nbsp;height: 200px;<br>
+                        &nbsp;&nbsp;padding: 20px;<br>
+                        &nbsp;&nbsp;border: 5px solid black;<br>
+                        &nbsp;&nbsp;margin: 30px;<br>
+                        }
+                    </div>
+                    
+                    <h2><i class="fas fa-th"></i> Layout dengan CSS</h2>
+                    <p>Beberapa teknik untuk mengatur layout halaman:</p>
+                    
+                    <div class="code-example">
+                        /* Flexbox */<br>
+                        .container {<br>
+                        &nbsp;&nbsp;display: flex;<br>
+                        &nbsp;&nbsp;justify-content: space-between;<br>
+                        }<br><br>
+                        
+                        /* CSS Grid */<br>
+                        .grid-container {<br>
+                        &nbsp;&nbsp;display: grid;<br>
+                        &nbsp;&nbsp;grid-template-columns: auto auto auto;<br>
+                        }<br><br>
+                        
+                        /* Float */<br>
+                        .gambar {<br>
+                        &nbsp;&nbsp;float: left;<br>
+                        &nbsp;&nbsp;margin-right: 15px;<br>
+                        }
+                    </div>
+                    
+                    <h2><i class="fas fa-arrows-alt"></i> Positioning</h2>
+                    <p>Property position mengatur bagaimana elemen diposisikan:</p>
+                    
+                    <div class="code-example">
+                        /* Static (default) */<br>
+                        .elemen1 {<br>
+                        &nbsp;&nbsp;position: static;<br>
+                        }<br><br>
+                        
+                        /* Relative */<br>
+                        .elemen2 {<br>
+                        &nbsp;&nbsp;position: relative;<br>
+                        &nbsp;&nbsp;top: 10px;<br>
+                        &nbsp;&nbsp;left: 20px;<br>
+                        }<br><br>
+                        
+                        /* Absolute */<br>
+                        .elemen3 {<br>
+                        &nbsp;&nbsp;position: absolute;<br>
+                        &nbsp;&nbsp;top: 0;<br>
+                        &nbsp;&nbsp;right: 0;<br>
+                        }<br><br>
+                        
+                        /* Fixed */<br>
+                        .navbar {<br>
+                        &nbsp;&nbsp;position: fixed;<br>
+                        &nbsp;&nbsp;top: 0;<br>
+                        &nbsp;&nbsp;width: 100%;<br>
+                        }<br><br>
+                        
+                        /* Sticky */<br>
+                        .header {<br>
+                        &nbsp;&nbsp;position: sticky;<br>
+                        &nbsp;&nbsp;top: 0;<br>
+                        }
+                    </div>
+                    
+                    <h2><i class="fas fa-tasks"></i> Latihan Praktikum</h2>
+                    <p>Buatlah layout halaman dengan:</p>
+                    <ol>
+                        <li>Header dengan position sticky</li>
+                        <li>Sidebar dengan width tetap dan konten utama yang fleksibel</li>
+                        <li>Gunakan flexbox untuk mengatur kartu produk dalam baris</li>
+                        <li>Terapkan box model dengan padding, border, dan margin yang berbeda</li>
+                        <li>Buat footer yang selalu berada di bagian bawah</li>
+                        <li>Gunakan positioning absolute untuk ikon chat di pojok kanan bawah</li>
+                    </ol>
+                    
+                    <button class="btn" onclick="loadContent('p4', document.querySelectorAll('.menu-list a')[4])">
+                        <i class="fas fa-arrow-left"></i> Pertemuan 4
+                    </button>
+                    <button class="btn" onclick="loadContent('p6', document.querySelectorAll('.menu-list a')[6])" style="margin-left: 10px;">
+                        <i class="fas fa-arrow-right"></i> Pertemuan 6
+                    </button>
+                `
+            },
+            p6: {
+                title: "Pertemuan 6: Pengenalan JavaScript & DOM Manipulation",
+                date: "Pertemuan 6",
+                content: `
+                    <div class="content-header">
+                        <h1>Pertemuan 6: Pengenalan JavaScript & DOM Manipulation</h1>
+                        <div class="date-badge">2026</div>
+                    </div>
+                    
+                    <h2><i class="fas fa-code"></i> Pengenalan JavaScript</h2>
+                    <p>JavaScript adalah bahasa pemrograman yang digunakan untuk membuat halaman web interaktif.</p>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-lightbulb"></i> Fungsi JavaScript</h3>
+                        <ul>
+                            <li>Memvalidasi form input</li>
+                            <li>Membuat animasi dan efek visual</li>
+                            <li>Memodifikasi konten halaman secara dinamis</li>
+                            <li>Berinteraksi dengan server (AJAX)</li>
+                            <li>Menyimpan data di browser (localStorage)</li>
+                        </ul>
+                    </div>
+                    
+                    <h2><i class="fas fa-plug"></i> Menambahkan JavaScript ke HTML</h2>
+                    <p>Ada tiga cara untuk menambahkan JavaScript ke dokumen HTML:</p>
+                    
+                    <div class="code-example">
+                        /* 1. Inline JavaScript */<br>
+                        &lt;button onclick="alert('Halo!')"&gt;Klik Saya&lt;/button&gt;<br><br>
+                        
+                        /* 2. Internal JavaScript */<br>
+                        &lt;script&gt;<br>
+                        &nbsp;&nbsp;function sapa() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;alert('Halo Dunia!');<br>
+                        &nbsp;&nbsp;}<br>
+                        &lt;/script&gt;<br><br>
+                        
+                        /* 3. External JavaScript */<br>
+                        &lt;script src="script.js"&gt;&lt;/script&gt;
+                    </div>
+                    
+                    <h2><i class="fas fa-sitemap"></i> DOM (Document Object Model)</h2>
+                    <p>DOM adalah representasi dari dokumen HTML sebagai pohon objek yang dapat dimanipulasi dengan JavaScript.</p>
+                    
+                    <div class="code-example">
+                        // Mengakses elemen DOM<br>
+                        document.getElementById("idElemen");<br>
+                        document.getElementsByClassName("kelasElemen");<br>
+                        document.getElementsByTagName("p");<br>
+                        document.querySelector(".kelas");<br>
+                        document.querySelectorAll("div.kelas");<br><br>
+                        
+                        // Memanipulasi konten<br>
+                        elemen.innerHTML = "Konten baru";<br>
+                        elemen.textContent = "Teks baru";<br><br>
+                        
+                        // Mengubah style<br>
+                        elemen.style.color = "red";<br>
+                        elemen.style.backgroundColor = "blue";<br><br>
+                        
+                        // Menambah/menghapus class<br>
+                        elemen.classList.add("kelas-baru");<br>
+                        elemen.classList.remove("kelas-lama");<br>
+                        elemen.classList.toggle("active");
+                    </div>
+                    
+                    <h2><i class="fas fa-mouse-pointer"></i> Event Handling</h2>
+                    <p>JavaScript dapat merespons event yang dilakukan pengguna:</p>
+                    
+                    <div class="code-example">
+                        // Method 1: Inline event handler<br>
+                        &lt;button onclick="fungsiSaya()"&gt;Klik&lt;/button&gt;<br><br>
+                        
+                        // Method 2: Event listener<br>
+                        document.getElementById("tombol").addEventListener("click", function() {<br>
+                        &nbsp;&nbsp;alert("Tombol diklik!");<br>
+                        });<br><br>
+                        
+                        // Event umum<br>
+                        - click<br>
+                        - mouseover / mouseout<br>
+                        - keydown / keyup<br>
+                        - submit<br>
+                        - load<br>
+                        - change
+                    </div>
+                    
+                    <h2><i class="fas fa-tasks"></i> Latihan Praktikum</h2>
+                    <p>Buatlah halaman HTML dengan JavaScript yang:</p>
+                    <ol>
+                        <li>Memiliki tombol yang mengubah warna background halaman ketika diklik</li>
+                        <li>Form input yang menampilkan teks yang diinput di elemen lain secara real-time</li>
+                        <li>Daftar item dengan tombol hapus untuk setiap item</li>
+                        <li>Kalkulator sederhana yang dapat menambah, mengurangi, mengali, dan membagi</li>
+                        <li>Validasi form untuk memastikan semua field terisi sebelum dikirim</li>
+                    </ol>
+                    
+                    <button class="btn" onclick="loadContent('p5', document.querySelectorAll('.menu-list a')[5])">
+                        <i class="fas fa-arrow-left"></i> Pertemuan 5
+                    </button>
+                    <button class="btn" onclick="loadContent('p7', document.querySelectorAll('.menu-list a')[7])" style="margin-left: 10px;">
+                        <i class="fas fa-arrow-right"></i> Pertemuan 7
+                    </button>
+                `
+            },
+            p7: {
+                title: "Pertemuan 7: Event Handling dan Form Validation",
+                date: "Pertemuan 7",
+                content: `
+                    <div class="content-header">
+                        <h1>Pertemuan 7: Event Handling dan Form Validation</h1>
+                        <div class="date-badge">2026</div>
+                    </div>
+                    
+                    <h2><i class="fas fa-hand-pointer"></i> Event Handling Lanjutan</h2>
+                    <p>Event handling memungkinkan JavaScript merespons interaksi pengguna.</p>
+                    
+                    <div class="code-example">
+                        // Event listener dengan multiple events<br>
+                        const tombol = document.getElementById("tombol");<br><br>
+                        
+                        tombol.addEventListener("click", fungsiClick);<br>
+                        tombol.addEventListener("mouseover", fungsiMouseOver);<br>
+                        tombol.addEventListener("mouseout", fungsiMouseOut);<br><br>
+                        
+                        // Event object<br>
+                        tombol.addEventListener("click", function(event) {<br>
+                        &nbsp;&nbsp;console.log("Event type: " + event.type);<br>
+                        &nbsp;&nbsp;console.log("Target element: " + event.target);<br>
+                        &nbsp;&nbsp;console.log("Mouse position - X: " + event.clientX + ", Y: " + event.clientY);<br>
+                        });<br><br>
+                        
+                        // Mencegah perilaku default<br>
+                        form.addEventListener("submit", function(event) {<br>
+                        &nbsp;&nbsp;event.preventDefault();<br>
+                        &nbsp;&nbsp;// Validasi form di sini<br>
+                        });
+                    </div>
+                    
+                    <h2><i class="fas fa-check-circle"></i> Form Validation</h2>
+                    <p>Validasi form memastikan data yang dimasukkan pengguna memenuhi kriteria tertentu.</p>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-list-check"></i> Jenis Validasi</h3>
+                        <ul>
+                            <li><strong>Client-side validation</strong>: Dilakukan di browser dengan JavaScript</li>
+                            <li><strong>Server-side validation</strong>: Dilakukan di server (penting untuk keamanan)</li>
+                            <li><strong>Built-in HTML5 validation</strong>: Menggunakan atribut required, pattern, dll.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="code-example">
+                        // Contoh validasi form dengan JavaScript<br>
+                        function validasiForm() {<br>
+                        &nbsp;&nbsp;const nama = document.getElementById("nama").value;<br>
+                        &nbsp;&nbsp;const email = document.getElementById("email").value;<br>
+                        &nbsp;&nbsp;const password = document.getElementById("password").value;<br>
+                        &nbsp;&nbsp;const errorDiv = document.getElementById("error-message");<br><br>
+                        
+                        &nbsp;&nbsp;// Reset error message<br>
+                        &nbsp;&nbsp;errorDiv.innerHTML = "";<br>
+                        &nbsp;&nbsp;let isValid = true;<br><br>
+                        
+                        &nbsp;&nbsp;// Validasi nama<br>
+                        &nbsp;&nbsp;if (nama === "") {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;errorDiv.innerHTML += "Nama harus diisi!&lt;br&gt;";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;isValid = false;<br>
+                        &nbsp;&nbsp;}<br><br>
+                        
+                        &nbsp;&nbsp;// Validasi email<br>
+                        &nbsp;&nbsp;const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;<br>
+                        &nbsp;&nbsp;if (!emailPattern.test(email)) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;errorDiv.innerHTML += "Email tidak valid!&lt;br&gt;";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;isValid = false;<br>
+                        &nbsp;&nbsp;}<br><br>
+                        
+                        &nbsp;&nbsp;// Validasi password<br>
+                        &nbsp;&nbsp;if (password.length < 8) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;errorDiv.innerHTML += "Password minimal 8 karakter!&lt;br&gt;";<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;isValid = false;<br>
+                        &nbsp;&nbsp;}<br><br>
+                        
+                        &nbsp;&nbsp;return isValid;<br>
+                        }
+                    </div>
+                    
+                    <h2><i class="fas fa-rocket"></i> Proyek Akhir: Aplikasi Web Sederhana</h2>
+                    <p>Untuk mengintegrasikan semua yang telah dipelajari, buatlah aplikasi web sederhana:</p>
+                    
+                    <div class="material-card">
+                        <h3><i class="fas fa-clipboard-list"></i> Spesifikasi Proyek</h3>
+                        <ol>
+                            <li>Halaman dengan layout responsif menggunakan Flexbox/Grid</li>
+                            <li>Form pendaftaran dengan validasi client-side</li>
+                            <li>Tampilkan data pendaftar dalam tabel</li>
+                            <li>Fitur pencarian/filter data</li>
+                            <li>Tombol untuk menghapus data</li>
+                            <li>Gunakan localStorage untuk menyimpan data</li>
+                            <li>Tambahkan efek visual dengan CSS transition</li>
+                        </ol>
+                    </div>
+                    
+                    <h2><i class="fas fa-graduation-cap"></i> Penutup</h2>
+                    <p>Selamat! Anda telah menyelesaikan materi Pemrograman Web 1. Dengan pengetahuan yang telah diperoleh, Anda sekarang dapat:</p>
+                    <ul>
+                        <li>Membuat halaman web statis dengan HTML dan CSS</li>
+                        <li>Membuat layout responsif untuk berbagai perangkat</li>
+                        <li>Menambahkan interaktivitas dengan JavaScript</li>
+                        <li>Memvalidasi form input</li>
+                        <li>Memodifikasi halaman web secara dinamis</li>
+                    </ul>
+                    
+                    <p>Teruslah berlatih dan eksplorasi teknologi web lainnya seperti framework CSS (Bootstrap, Tailwind) dan JavaScript (React, Vue) untuk mengembangkan keterampilan Anda lebih lanjut.</p>
+                    
+                    <button class="btn" onclick="loadContent('p6', document.querySelectorAll('.menu-list a')[6])">
+                        <i class="fas fa-arrow-left"></i> Pertemuan 6
+                    </button>
+                    <button class="btn" onclick="loadContent('home', document.querySelector('.menu-list a'))" style="margin-left: 10px;">
+                        <i class="fas fa-home"></i> Kembali ke Home
+                    </button>
+                `
+            }
+        };
+
+        // Fungsi untuk memuat konten
+        function loadContent(contentId, element) {
+            // Update active menu
+            const menuItems = document.querySelectorAll('.menu-list a');
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            if (element) {
+                element.classList.add('active');
+            }
+            
+            // Tampilkan konten
+            const content = contentData[contentId];
+            const displayArea = document.getElementById('display-area');
+            
+            if (content) {
+                displayArea.innerHTML = content.content;
+                document.title = `${content.title} | UAS Pemrograman 1 - Sopie Aprilia`;
+            } else {
+                displayArea.innerHTML = '<h1>Konten tidak ditemukan</h1><p>Maaf, konten yang diminta tidak tersedia.</p>';
+            }
+            
+            // Scroll ke atas
+            displayArea.scrollTop = 0;
+        }
+
+        // Fungsi untuk inisialisasi halaman
+        function initPage() {
+            // Buka konten default (home) saat pertama kali load
+            const defaultOpen = document.getElementById('defaultOpen');
+            if (defaultOpen) {
+                loadContent('home', defaultOpen);
+            }
+            
+            // Tambahkan event listener untuk tombol navigasi
+            document.querySelectorAll('.menu-list a').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    const contentId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    loadContent(contentId, this);
+                });
+            });
+            
+            // Tambahkan tahun dinamis di footer
+            const currentYear = new Date().getFullYear();
+            const devInfo = document.querySelector('.dev-info');
+            if (devInfo) {
+                devInfo.innerHTML = devInfo.innerHTML.replace('2026', currentYear + 2);
+            }
+        }
+
+        // Inisialisasi saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', initPage);
+
+        // Tambahkan event listener untuk tombol yang dibuat secara dinamis
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('btn')) {
+                // Efek visual saat tombol diklik
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
